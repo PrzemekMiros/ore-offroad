@@ -1,5 +1,5 @@
 ---
-title: 'II Rajd MUST HEWEA — ponad 70 załóg na Torze Wygryzów'
+title: 'II Rajd MUST HEWEA - ponad 70 załóg na Torze Wygryzów'
 description: 'Ponad 70 załóg, nagrody przekraczające 20 tys. zł i wymagające odcinki terenowe. Relacja i galeria zdjęć z II Rajdu MUST HEWEA.'
 author: Redakcja Offroad News
 date: 2026-10-15
