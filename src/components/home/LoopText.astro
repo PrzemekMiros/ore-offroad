@@ -21,7 +21,7 @@ const formatDate = (value) =>
     ? value.toLocaleDateString("pl-PL", { day: "2-digit", month: "2-digit", year: "numeric" })
     : null;
 
-const news = Object.entries(entries)
+const news = Object.entries(entries).filter(([, entry]) => !entry.frontmatter?.unlisted)
   .map(([file, entry]) => {
     const slugPath = getSlugPathFromFile(file);
     const categorySlug = getCategorySlug(entry.frontmatter ?? {}, slugPath);

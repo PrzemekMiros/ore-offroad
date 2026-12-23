@@ -38,7 +38,7 @@ const normalizeCategories = (category) =>
 const TARGET_CATEGORY = "Poradniki i technika jazdy";
 const TARGET_CATEGORY_SLUGS = ["poradniki-i-technika-jazdy"];
 
-const posts = Object.entries(entries)
+const posts = Object.entries(entries).filter(([, entry]) => !entry.frontmatter?.unlisted)
   .map(([file, entry]) => {
     const slugPath = getSlugPathFromFile(file);
     const categorySlug = getCategorySlug(entry.frontmatter ?? {}, slugPath);

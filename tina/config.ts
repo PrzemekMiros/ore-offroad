@@ -30,6 +30,7 @@ export default defineConfig({
         format: "md",
         fields: [
           { type: "string", name: "title", label: "Tytuł", isTitle: true, required: true },
+          { type: "boolean", name: "unlisted", label: "Dostępny tylko przez link", description: "Ukrywa artykuł na listach, w wyszukiwarce i mapie strony." },
           { type: "string", name: "description", label: "Opis", ui: { component: "textarea" } },
           { type: "string", name: "author", label: "Autor" },
           { type: "datetime", name: "date", label: "Data" },

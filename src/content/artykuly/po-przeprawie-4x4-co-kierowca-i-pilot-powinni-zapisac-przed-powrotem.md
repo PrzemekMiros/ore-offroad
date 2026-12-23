@@ -3,6 +3,7 @@ title: 'Po przeprawie 4×4. Co kierowca i pilot powinni zapisać przed powrotem?
 description: 'Co zapisać po rajdzie przeprawowym? Poradnik dla kierowcy i pilota: objawy, nagrania, zdjęcia oraz gotowy wzór notatki dla warsztatu.'
 author: Redakcja Offroad News
 date: 2026-12-23
+unlisted: true
 category:
  - Poradniki i technika jazdy
 thumbnail: /content/artykuly/img/jeep-cherokee-rafi-b.jpg
@@ -53,7 +54,7 @@ Skopiujcie te pięć wierszy przed startem. Na bezpiecznym postoju uzupełnijcie
 > Po przeszkodzie - co się zmieniło i kiedy …  
 > Plik, czas w nagraniu, zdjęcie sprzed mycia …
 
-[Pobierz wzór notatki dla załogi (TXT)](/content/artykuly/pliki/notatka-zalogi-4x4.txt)
+<a href="/content/artykuly/pliki/notatka-zalogi-4x4.txt" download="notatka-zalogi-4x4.txt">Pobierz wzór notatki dla załogi (TXT)</a>
 
 ## Jak to wygląda po wypełnieniu?
 

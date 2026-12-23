@@ -1,4 +1,4 @@
-PO PRZEPRAWIE 4×4
+﻿PO PRZEPRAWIE 4×4
 Jeden wpis na każdą przeszkodę. Strony auta podajemy z miejsca kierowcy.
 
 Odcinek, przeszkoda, które podejście …

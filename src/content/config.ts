@@ -23,6 +23,7 @@ const realizacje = defineCollection({
 const artykuly = defineCollection({
   type: 'content',
   schema: z.object({
+    unlisted: z.boolean().optional().default(false),
     title: z.string(),
     description: z.string().optional(),
     author: z.string().optional().default('Redakcja Offroad News'),

@@ -33,7 +33,7 @@ const getArticleSlug = (slugPath) => {
   return parts.length > 1 ? parts.slice(1).join("/") : slugPath;
 };
 
-const posts = Object.entries(entries)
+const posts = Object.entries(entries).filter(([, entry]) => !entry.frontmatter?.unlisted)
   .map(([file, entry]) => {
     const slugPath = getSlugPathFromFile(file);
     const categorySlug = getCategorySlug(entry.frontmatter ?? {}, slugPath);

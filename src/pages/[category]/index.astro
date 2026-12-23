@@ -20,7 +20,7 @@ const getArticleSlug = (slugPath) => {
   return parts.length > 1 ? parts.slice(1).join("/") : slugPath;
 };
 
-const articles = Object.entries(entries)
+const articles = Object.entries(entries).filter(([, entry]) => !entry.frontmatter?.unlisted)
   .map(([file, entry]) => {
     const slugPath = getSlugPathFromFile(file);
     const categorySlug = getCategorySlug(entry.frontmatter ?? {}, slugPath);
@@ -54,7 +54,7 @@ articles.forEach((article) => {
 export function getStaticPaths() {
   const entries = import.meta.glob("../../content/artykuly/**/*.md", { eager: true });
   const slugSet = new Set();
-  Object.values(entries).forEach((entry) => {
+  Object.values(entries).filter((entry) => !entry.frontmatter?.unlisted).forEach((entry) => {
     const categories = Array.isArray(entry.frontmatter?.category)
       ? entry.frontmatter.category
       : entry.frontmatter?.category

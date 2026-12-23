@@ -24,6 +24,7 @@ const {
   description,
   showHero = true,
   robots,
+  unlisted = false,
   heroMeta,
   structuredData,
   ogImage,
@@ -43,7 +44,7 @@ const pathClass = normalizedPath
   : "page-home";
 ---
 
-<html lang="pl">
+<html lang="pl" data-pagefind-ignore={unlisted ? "all" : undefined}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href={faviconSvg.src} />
