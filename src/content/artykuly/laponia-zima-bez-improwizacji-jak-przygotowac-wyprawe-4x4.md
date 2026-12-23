@@ -52,7 +52,9 @@ Na daleką, zimową trasę wybieraj opony zimowe o dobrym stanie i odpowiednim i
 
 ### Kontrola auta przed wyjazdem
 
-Przed podróżą zleć kontrolę akumulatora, układu ładowania, płynu chłodniczego i ogrzewania. Sprawdź stan paska osprzętu, przewodów, wycieraczek, świateł oraz ogrzewania tylnej szyby. Wymień płyn do spryskiwaczy na produkt odpowiedni do temperatur, których możesz się spodziewać. Zamarznięty płyn w przewodach potrafi być równie kłopotliwy jak zabrudzona szyba.
+Przed podróżą zleć [kontrolę akumulatora](https://zoltygaraz.pl/elektryka-samochodowa/wymiana-akumulatora/), układu ładowania, płynu chłodniczego i ogrzewania. Naładowany akumulator nie zawsze dobrze radzi sobie pod obciążeniem. Przed wyjazdem w mróz poproś o wynik testu rozruchowego, a nie tylko o pomiar napięcia na postoju.
+
+Sprawdź stan paska osprzętu, przewodów, wycieraczek, świateł oraz ogrzewania tylnej szyby. Wymień płyn do spryskiwaczy na produkt odpowiedni do temperatur, których możesz się spodziewać. Zamarznięty płyn w przewodach potrafi być równie kłopotliwy jak zabrudzona szyba.
 
 W aucie powinny znaleźć się: skrobaczka, szczotka do śniegu, rękawice robocze, latarka czołowa, przewody rozruchowe lub sprawdzony booster, kompresor, manometr, podstawowy zestaw narzędzi i łopata. Przydatne są także mata trakcyjna oraz linka holownicza dobrana do masy pojazdu, ale tylko wtedy, gdy wiesz, jak z nich korzystać i masz odpowiednie punkty mocowania.
 
@@ -136,7 +138,7 @@ Zaplanuj krótsze etapy, sprawdzaj informacje u źródła i nie uzależniaj powo
 
 ## Źródła
 
-- Traficom — informacje o oponach zimowych i przepisach dotyczących wyposażenia pojazdów w Finlandii: https://www.traficom.fi/en/transport/road/vehicle-requirements
+- [Traficom — stan i oznaczenia opon zimowych, w tym symbol 3PMSF](https://www.traficom.fi/en/news/remember-check-condition-and-symbols-winter-tyres-non-studded-winter-tyres-must-have-three-peak-mountain-snowflake-symbol)
 - Fintraffic — bieżące informacje o ruchu drogowym i warunkach na drogach w Finlandii: https://liikennetilanne.fintraffic.fi/
 - Finnish Meteorological Institute — prognozy i ostrzeżenia pogodowe: https://en.ilmatieteenlaitos.fi/
 - Trafikverket — informacje o ruchu drogowym w Szwecji: https://www.trafikverket.se/en/
