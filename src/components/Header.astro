@@ -1,7 +1,7 @@
 ﻿---
 import { Image } from "astro:assets";
 import logo from "../assets/images/global/logo.png";
-import Search from "astro-pagefind/components/Search";
+import SiteSearch from "./SiteSearch.astro";
 import { slugifyTitle } from "../lib/slugifyTitle";
 const { settings } = Astro.props;
 const pathname = Astro.url?.pathname ?? "";
@@ -356,11 +356,7 @@ const navItemsWithLatest = navItems.map((item) => {
       </div>
       <div class="hidden md:flex items-center">
         <div class="w-full min-w-[280px] max-w-[420px]">
-          <Search
-            id="site-search"
-            className="pagefind-ui pagefind-ui--header"
-            uiOptions={{ showImages: false, showDates: true, showCategories: true }}
-          />
+          <SiteSearch />
         </div>
       </div>
       <div class="flex justify-end items-center gap-2">
@@ -489,7 +485,7 @@ const navItemsWithLatest = navItems.map((item) => {
     </nav>
 
     <div
-      class="fixed inset-x-0 top-0 z-[60] h-screen flex flex-col gap-6 overflow-hidden bg-[#0a0a0a] p-8 text-white transition-all duration-300 pointer-events-none opacity-0 md:hidden"
+      class="fixed inset-x-0 top-0 z-[60] h-dvh flex flex-col gap-6 overflow-y-auto bg-[#0a0a0a] p-8 text-white transition-all duration-300 pointer-events-none opacity-0 md:hidden"
       id="mobile-menu"
       data-mobile-menu
     >
@@ -504,7 +500,8 @@ const navItemsWithLatest = navItems.map((item) => {
         </button>
       </div>
 
-      <div class="flex flex-col gap-6 pt-12">
+      <SiteSearch />
+      <div class="flex flex-col gap-6">
         {
           navItemsWithLatest.map((item) => (
             <div class="flex flex-col gap-3">

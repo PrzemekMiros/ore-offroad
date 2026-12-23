@@ -1,0 +1,113 @@
+<portal-search role="search">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+  </svg>
+  <input type="search" aria-label="Szukaj w portalu" placeholder="Szukaj w portalu" autocomplete="off" />
+  <button type="button" hidden>Wyczyść</button>
+  <div class="matches" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</portal-search>
+
+<script>
+  import { findMatches, normalizeSearch, type SearchItem } from "../lib/search";
+
+  class PortalSearch extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector("input")!;
+      const clear = this.querySelector("button")!;
+      const panel = this.querySelector<HTMLElement>(".matches")!;
+      const status = this.querySelector("p")!;
+      const list = this.querySelector("ul")!;
+      let catalog: Promise<SearchItem[]> | undefined;
+      let revision = 0;
+      const close = () => {
+        revision++;
+        panel.hidden = true;
+      };
+      const update = async () => {
+        const current = ++revision;
+        const query = input.value.trim();
+        clear.hidden = !input.value;
+        list.replaceChildren();
+        panel.scrollTop = 0;
+        panel.hidden = !normalizeSearch(query);
+        if (panel.hidden) return;
+        status.textContent = "Szukam…";
+        try {
+          catalog ??= fetch("/search.json", { cache: "no-cache" }).then(response => {
+            if (!response.ok) throw new Error("Search HTTP " + response.status);
+            return response.json();
+          });
+          const items = await catalog;
+          if (current !== revision) return;
+          const results = findMatches(items, query);
+          status.textContent = results.length ? "Wyniki (" + results.length + ")" : "Brak wyników dla „" + query + "”";
+          for (const result of results) {
+            const li = document.createElement("li");
+            const link = document.createElement("a");
+            const label = document.createElement("small");
+            label.textContent = result.section;
+            link.href = result.url;
+            link.append(label, result.title);
+            li.append(link);
+            list.append(li);
+          }
+        } catch {
+          catalog = undefined;
+          if (current === revision) status.textContent = "Nie udało się pobrać wyników. Spróbuj ponownie.";
+        }
+      };
+      input.oninput = update;
+      input.onfocus = update;
+      input.onclick = () => { if (panel.hidden) update(); };
+      clear.onclick = () => {
+        input.value = "";
+        clear.hidden = true;
+        input.focus();
+        close();
+      };
+      this.onfocusout = event => {
+        if (!this.contains(event.relatedTarget as Node | null)) close();
+      };
+      this.onkeydown = event => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          input.focus();
+          close();
+        } else if (!panel.hidden && event.target === input && list.firstElementChild) {
+          if (event.key === "Enter") list.querySelector("a")?.click();
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            list.querySelector("a")?.focus();
+          }
+        }
+      };
+    }
+  }
+  customElements.define("portal-search", PortalSearch);
+</script>
+
+<style>
+  portal-search { position: relative; display: block; width: 100%; z-index: 20; color: var(--text); flex-shrink: 0; }
+  svg { position: absolute; left: 14px; top: 13px; width: 16px; height: 16px; pointer-events: none; }
+  input {
+    width: 100%; height: 42px; padding: 0 76px 0 38px; font-size: 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+  }
+  input::-webkit-search-cancel-button { display: none; }
+  input:focus { outline: 2px solid var(--accent); }
+  button { position: absolute; right: 12px; top: 0; height: 42px; font-size: 12px; cursor: pointer; }
+  .matches {
+    position: absolute; left: 0; top: calc(100% + 8px); width: max(100%, 340px);
+    max-height: min(60dvh, 480px); overflow-y: auto; overscroll-behavior: contain;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 16%); overflow-wrap: anywhere;
+  }
+  p { padding: 14px 16px; font-size: 13px; }
+  ul :global(a) { display: block; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+  ul :global(a:is(:hover, :focus-visible)) { background: var(--surface-muted); box-shadow: inset 3px 0 var(--accent); }
+  ul :global(small) { display: block; color: var(--muted); font-weight: 400; margin-bottom: 4px; }
+  @media (max-width: 767px) { .matches { width: 100%; } input { font-size: 16px; } }
+</style>

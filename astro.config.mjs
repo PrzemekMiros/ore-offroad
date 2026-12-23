@@ -34,7 +34,7 @@ export default defineConfig({
     addLinkTitles(),
     react(),
     sitemap({
-      filter: (page) => !unlistedArticlePaths.some((suffix) => new URL(page).pathname.endsWith(suffix)),
+      filter: (page) => !unlistedArticlePaths.some((suffix) => new URL(page, siteUrl).pathname.endsWith(suffix)),
     }),
     robots({
       policy: [

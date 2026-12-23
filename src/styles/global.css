@@ -116,31 +116,6 @@ html[data-theme="dark"] .hover\:bg-white\/10:hover {
   background-color: rgba(148, 163, 184, 0.12) !important;
 }
 
-html[data-theme="dark"] .pagefind-ui--header {
-  --pagefind-ui-primary: #f3f4f6;
-  --pagefind-ui-text: #f3f4f6;
-  --pagefind-ui-background: rgba(15, 23, 42, 0.9);
-  --pagefind-ui-border: rgba(148, 163, 184, 0.28);
-}
-
-html[data-theme="dark"] .pagefind-ui__drawer {
-  background: #0f172a;
-}
-
-html[data-theme="dark"] .pagefind-ui__form {
-  background: rgba(15, 23, 42, 0.9) !important;
-  border-color: rgba(148, 163, 184, 0.28) !important;
-}
-
-html[data-theme="dark"] .pagefind-ui__search-input {
-  color: #f3f4f6 !important;
-  background: rgba(15, 23, 42, 0.9) !important;
-}
-
-html[data-theme="dark"] .pagefind-ui__search-input::placeholder {
-  color: #94a3b8 !important;
-}
-
 body {
   overflow-x: hidden;
 }
@@ -324,52 +299,6 @@ pre.astro-code {
   font-size: 0.875rem;
   line-height: 1.6;
 }
-
-.pagefind-ui--header {
-  --pagefind-ui-primary: #0f172a;
-  --pagefind-ui-text: #0f172a;
-  --pagefind-ui-background: rgba(255, 255, 255, 0.85);
-  --pagefind-ui-border: rgba(15, 23, 42, 0.2);
-  --pagefind-ui-border-radius: 9999px;
-  --pagefind-ui-scale: .65
-}
-
-.pagefind-ui--header .pagefind-ui__form {
-  align-items: center;
-}
-
-.pagefind-ui--header .pagefind-ui__form::before {
-  order: 2;
-  margin-left: 0.5rem;
-  margin-right: 0;
-  right: 1em!important;
-  left: auto !important;
-}
-
-.pagefind-ui--header .pagefind-ui__search-input {
-  order: 1;
-}
-
-.pagefind-ui--header .pagefind-ui__search-input {
-  padding: 0.35rem 1rem !important;
-  background: rgba(255, 255, 255, 0.75);
-}
-
-
-.pagefind-ui__form {
-  position: relative;
-}
-
-.pagefind-ui__drawer {
-  position: absolute;
-  top: 52px;
-  padding: 2em;
-  background: #fff;
-  border-radius: 15px;
-  overflow-y: scroll;
-  height: 740px;
-}
-
 
 .circle-container {
   background: transparent;
