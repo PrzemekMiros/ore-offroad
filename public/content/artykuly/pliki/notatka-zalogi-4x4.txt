@@ -1,0 +1,21 @@
+PO PRZEPRAWIE 4×4
+Jeden wpis na każdą przeszkodę. Strony auta podajemy z miejsca kierowcy.
+
+Odcinek, przeszkoda, które podejście …
+
+Kierowca - manewr, dźwięk, co było czuć i gdzie …
+
+Pilot - które koło, co było widać, czego nie widać …
+
+Po przeszkodzie - co się zmieniło i kiedy …
+
+Plik, czas w nagraniu, zdjęcie sprzed mycia …
+
+
+PRZYKŁAD
+
+OS 2, wyjazd z koleiny za przepustem, drugie podejście.
+Kierowca - przy prostowaniu kół zgrzyt i uderzenie pod lewą stopą.
+Pilot - lewy przód zsunął się z krawędzi. Spodu nie widać.
+Dojazd do mety - przy wolnym skręcie w lewo słychać tarcie. Na wprost cisza.
+Pełny film OS2_02.mp4, 00:10-00:22. Zdjęcie LP_01 przed myciem.
