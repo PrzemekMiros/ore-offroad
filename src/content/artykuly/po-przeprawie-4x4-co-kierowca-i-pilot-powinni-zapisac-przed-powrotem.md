@@ -3,7 +3,7 @@ title: 'Po przeprawie 4×4. Co kierowca i pilot powinni zapisać przed powrotem?
 description: 'Co zapisać po rajdzie przeprawowym? Poradnik dla kierowcy i pilota: objawy, nagrania, zdjęcia oraz gotowy wzór notatki dla warsztatu.'
 author: Redakcja Offroad News
 date: 2026-12-23
-unlisted: true
+unlisted: false
 category:
  - Poradniki i technika jazdy
 thumbnail: /content/artykuly/img/jeep-cherokee-rafi-b.jpg
