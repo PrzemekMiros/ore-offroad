@@ -37,7 +37,8 @@
 }
 
 :root {
-  --accent: #FF5A00;
+  --media-radius: 5px;
+  --accent: #e73d22;
   --accent2: #ff8c62;
   --surface: #ffffff;
   --surface-muted: #f7f5f2;
@@ -45,6 +46,12 @@
   --text: #575b63;
   --muted: #4b5563;
   --border: rgba(15, 23, 42, 0.12);
+}
+
+/* Keep the same corners when a wrapper clips a zoomed image or overlay. */
+img,
+.overflow-hidden:has(> img, > picture) {
+  border-radius: var(--media-radius);
 }
 
 html[data-theme="dark"] {

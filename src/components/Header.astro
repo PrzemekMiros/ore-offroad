@@ -1,6 +1,7 @@
 ﻿---
 import { Image } from "astro:assets";
 import logo from "../assets/images/global/logo.png";
+import HeadingAccent from "./home/HeadingAccent.astro";
 import SiteSearch from "./SiteSearch.astro";
 import { slugifyTitle } from "../lib/slugifyTitle";
 const { settings } = Astro.props;
@@ -110,22 +111,22 @@ const getPostUrl = (post) => `/artykuly/${post.categorySlug}/${post.slug}/`;
 const navItems = [
   {
     href: "/aktualnosci-i-rynek/",
-    label: "Aktualnosci i rynek",
-    description: "Nowosci z branży 4x4 i offroad.",
+    label: "Aktualności i rynek",
+    description: "Nowości z branży 4x4 i offroad.",
     columns: [
       {
-        title: "Co śledzic",
+        title: "Co śledzić",
         links: [
-          { href: "/aktualnosci-i-rynek/", label: "Wiadomosci", meta: "Premiery i trendy" },
-          { href: "/artykuly/", label: "Najnowsze artykuly", meta: "Pelna lista wpisow" },
+          { href: "/aktualnosci-i-rynek/", label: "Wiadomości", meta: "Premiery i trendy" },
+          { href: "/artykuly/", label: "Najnowsze artykuły", meta: "Pelna lista wpisow" },
           { href: "/tags/", label: "Tagi", meta: "Szybkie filtrowanie tematow" },
         ],
       },
       {
-        title: "Dla czytelnikow",
+        title: "Dla czytelników",
         links: [
           { href: "/polityka/", label: "Polityka i zasady", meta: "Wazne informacje o serwisie" },
-          { href: "/", label: "Strona glowna", meta: "Najwazniejsze sekcje" },
+          { href: "/", label: "Strona główna", meta: "Najważniejsze sekcje" },
         ],
       },
     ],
@@ -140,20 +141,20 @@ const navItems = [
   {
     href: "/poradniki-i-technika-jazdy/",
     label: "Poradniki i technika jazdy",
-    description: "Technika, bezpieczenstwo i planowanie trasy.",
+    description: "Technika, bezpieczeństwo i planowanie trasy.",
     columns: [
       {
         title: "Jazda w terenie",
         links: [
           { href: "/poradniki-i-technika-jazdy/", label: "Technika prowadzenia", meta: "Bloto, piach i podjazdy" },
           { href: "/artykuly/", label: "Praktyczne poradniki", meta: "Checklisty krok po kroku" },
-          { href: "/tags/", label: "Tagi szkoleniowe", meta: "Szybkie wejscia tematyczne" },
+          { href: "/tags/", label: "Tagi szkoleniowe", meta: "Szybkie wejścia tematyczne" },
         ],
       },
       {
         title: "Dodatkowe",
         links: [
-          { href: "/", label: "Najczesciej czytane", meta: "Top tresci spolecznosci" },
+          { href: "/", label: "Najczęściej czytane", meta: "Top tresci spolecznosci" },
           { href: "/polityka/", label: "Polityka serwisu", meta: "Wazne informacje" },
         ],
       },
@@ -161,7 +162,7 @@ const navItems = [
     featured: {
       eyebrow: "Bezpiecznie",
       title: "Nawyki kierowcy 4x4",
-      text: "Najwazniejsze zasady jazdy, ktore realnie obnizaja ryzyko.",
+      text: "Najważniejsze zasady jazdy, ktore realnie obnizaja ryzyko.",
       href: "/poradniki-i-technika-jazdy/",
       cta: "Przejdz do poradnikow",
     },
@@ -176,13 +177,13 @@ const navItems = [
         links: [
           { href: "/turystyka-i-wyprawy/", label: "Trasy i inspiracje", meta: "Pomysly na kolejne wyjazdy" },
           { href: "/artykuly/", label: "Logistyka wyprawy", meta: "Wyposazenie i przygotowanie" },
-          { href: "/tags/", label: "Tagi podroznicze", meta: "Nawigacja i biwak" },
+          { href: "/tags/", label: "Tagi podróżnicze", meta: "Nawigacja i biwak" },
         ],
       },
       {
-        title: "Na skroty",
+        title: "Na skróty",
         links: [
-          { href: "/", label: "Najpopularniejsze wpisy", meta: "Sprawdzone przez czytelnikow" },
+          { href: "/", label: "Najpopularniejsze wpisy", meta: "Sprawdzone przez czytelników" },
           { href: "/polityka/", label: "Informacje prawne", meta: "Korzystanie z serwisu" },
         ],
       },
@@ -198,20 +199,20 @@ const navItems = [
   {
     href: "/samochody-i-testy/",
     label: "Samochody i testy",
-    description: "Testy aut, porownania i realne wnioski.",
+    description: "Testy aut, porównania i realne wnioski.",
     columns: [
       {
-        title: "Najwazniejsze",
+        title: "Najważniejsze",
         links: [
           { href: "/samochody-i-testy/", label: "Testy terenowe", meta: "Ocena w prawdziwym terenie" },
-          { href: "/artykuly/", label: "Porownania modeli", meta: "Co wybrac i dlaczego" },
+          { href: "/artykuly/", label: "Porównania modeli", meta: "Co wybrac i dlaczego" },
           { href: "/tags/", label: "Tagi techniczne", meta: "Silnik, naped, zawieszenie" },
         ],
       },
       {
-        title: "Szybkie wejscia",
+        title: "Szybkie wejścia",
         links: [
-          { href: "/", label: "Polecane tresci", meta: "Top artykuly redakcji" },
+          { href: "/", label: "Polecane treści", meta: "Top artykuly redakcji" },
           { href: "/polityka/", label: "Informacje serwisowe", meta: "Regulacje i transparentnosc" },
         ],
       },
@@ -227,18 +228,18 @@ const navItems = [
   {
     href: "/sport-i-wydarzenia/",
     label: "Sport i wydarzenia",
-    description: "Relacje z eventow i motorsportu terenowego.",
+    description: "Relacje z wydarzeń i motorsportu terenowego.",
     columns: [
       {
-        title: "Na biezaco",
+        title: "Na bieżąco",
         links: [
-          { href: "/sport-i-wydarzenia/", label: "Relacje i wyniki", meta: "Najwazniejsze wydarzenia" },
+          { href: "/sport-i-wydarzenia/", label: "Relacje i wyniki", meta: "Najważniejsze wydarzenia" },
           { href: "/artykuly/", label: "Analizy i komentarze", meta: "Szerszy kontekst startow" },
           { href: "/tags/", label: "Tagi sportowe", meta: "Serie, rundy i zespoly" },
         ],
       },
       {
-        title: "Pozostale",
+        title: "Pozostałe",
         links: [
           { href: "/", label: "Start", meta: "Powrot do strony glownej" },
           { href: "/polityka/", label: "Polityka serwisu", meta: "Zasady publikacji" },
@@ -256,10 +257,10 @@ const navItems = [
   {
     href: "/aplikacje/",
     label: "Aplikacje",
-    description: "Praktyczne narzedzia dla kierowcow 4x4.",
+    description: "Praktyczne narzędzia dla kierowców 4x4.",
     columns: [
       {
-        title: "Narzedzia",
+        title: "Narzędzia",
         links: [
           { href: "/aplikacje/", label: "Przydatne aplikacje", meta: "Lista dostepnych narzedzi" },
           { href: "/aplikacje/przelicznik-opon/", label: "Przelicznik opon", meta: "Rozmiar calowy i metryczny" },
@@ -267,9 +268,9 @@ const navItems = [
         ],
       },
       {
-        title: "Na skroty",
+        title: "Na skróty",
         links: [
-          { href: "/artykuly/", label: "Baza artykulow", meta: "Wiedza techniczna i poradniki" },
+          { href: "/artykuly/", label: "Baza artykułów", meta: "Wiedza techniczna i poradniki" },
           { href: "/tags/", label: "Tagi tematyczne", meta: "Szybkie filtrowanie tresci" },
         ],
       },
@@ -284,11 +285,6 @@ const navItems = [
   },
 ];
 
-const linkClass = (href) =>
-  isActive(href)
-    ? "px-1 py-2.5 text-black no-underline transition"
-    : "px-1 py-2.5 text-black/70 no-underline transition hover:text-black";
-
 const navItemsWithLatest = navItems.map((item) => {
   const categorySlug = slugifyTitle(item.label);
   const latest = latestByCategory.get(categorySlug);
@@ -298,7 +294,8 @@ const navItemsWithLatest = navItems.map((item) => {
     0
   );
   const maxPosts = totalSlots || 6;
-  const sliced = posts.slice(0, maxPosts);
+  const start = item.href === "/sport-i-wydarzenia/" ? 0 : 1;
+  const sliced = posts.slice(start, start + maxPosts);
   let offset = 0;
 
   const columns =
@@ -330,6 +327,7 @@ const navItemsWithLatest = navItems.map((item) => {
     ...item,
     columns,
     featured: {
+      isLatest: true,
       eyebrow: "Najnowszy wpis",
       title,
       href,
@@ -344,7 +342,7 @@ const navItemsWithLatest = navItems.map((item) => {
   <div class="top-nav relative h-6">
     <div class="mx-auto max-w-[1420px] px-4 sm:px-10 lg:px-12">
       <span class="relative text-[12px] text-white tracking-[0.05em]">Baza wiedzy dla fanów 4x4  </span>
-      <span class="hidden md:inline relative text-[12px] text-white tracking-[0.05em]">Łączymy pasjonatów, którzy nie boją się porysować lakieru. Nie szukaj drogi. Wyznaczaj ją z nami</span>
+      <span class="hidden lg:inline relative text-[12px] text-white tracking-[0.05em]">Łączymy pasjonatów, którzy nie boją się porysować lakieru. Nie szukaj drogi. Wyznaczaj ją z nami</span>
     </div>
   </div>
   <div class="mx-auto max-w-[1420px] px-4 sm:px-10 lg:px-12">
@@ -354,7 +352,7 @@ const navItemsWithLatest = navItems.map((item) => {
           <img src={logo.src} class="w-24" width="294" height="190" alt="Logo Offroad" />
         </a>
       </div>
-      <div class="hidden md:flex items-center">
+      <div class="hidden lg:flex items-center">
         <div class="w-full min-w-[280px] max-w-[420px]">
           <SiteSearch />
         </div>
@@ -362,7 +360,7 @@ const navItemsWithLatest = navItems.map((item) => {
       <div class="flex justify-end items-center gap-2">
         <a
           href="/wyniki/"
-          class="hidden md:flex h-9 px-3 items-center rounded-full border border-[var(--border)] transition-colors hover:bg-black/5"
+          class="hidden lg:flex h-9 px-3 items-center rounded-full border border-[var(--border)] transition-colors hover:bg-black/5"
           aria-label="Przejdz do wyników imprez"
           title="Wyniki imprez"
         >
@@ -374,7 +372,7 @@ const navItemsWithLatest = navItems.map((item) => {
         </a>
         <a
           href="/kalendarz-imprez/"
-          class="hidden md:flex h-9 px-3 items-center rounded-full border border-[var(--border)] transition-colors hover:bg-black/5"
+          class="hidden lg:flex h-9 px-3 items-center rounded-full border border-[var(--border)] transition-colors hover:bg-black/5"
           aria-label="Przejdz do kalendarza imprez"
           title="Kalendarz imprez"
         >
@@ -396,8 +394,9 @@ const navItemsWithLatest = navItems.map((item) => {
       </div>
 
       <button
-        class="w-22 border border-white/10 text-[10px] mr-0 ml-auto font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-white/10 md:hidden"
+        class="menu-toggle"
         type="button"
+        aria-controls="mobile-menu" aria-haspopup="dialog"
         data-mobile-toggle
       >
         Menu
@@ -405,75 +404,48 @@ const navItemsWithLatest = navItems.map((item) => {
     </div>
 
     <nav class="site-nav relative flex items-center justify-end md:justify-between gap-4 border-b border-black/20" data-site-nav>
-      <div class="hidden items-center justify-center gap-5 md:flex">
+      <div class="mega-list">
         {
-          navItemsWithLatest.map((item) => (
+          navItemsWithLatest.map((item, index) => (
             <div class="mega-item" data-mega-item>
-              <a
-                class={`${linkClass(item.href)} mega-link text-[11px] uppercase font-semibold tracking-[1px] transition-colors hover:text-black`}
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                data-mega-trigger
-              >
-                <span>{item.label}</span>
-                <span class="mega-arrow" aria-hidden="true">+</span>
+              <a class="mega-link" href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+                {item.label}
               </a>
+              <button type="button" class="mega-trigger" data-mega-trigger
+                aria-label={`Podmenu – ${item.label}`} aria-expanded="false" aria-controls={`mega-${index}`}>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
 
-              <div class="mega-panel" data-mega-panel>
+              <div class="mega-panel" id={`mega-${index}`} data-mega-panel>
                 <div class="mega-panel-inner">
                   <div class="mega-topline">
-                    <p>{item.description}</p>
+                    <h2><HeadingAccent />{item.label}</h2>
+                    <a href={item.href}>Zobacz dział <span aria-hidden="true">→</span></a>
                   </div>
                   <div class="mega-grid">
                     {
                       item.columns.map((column) => (
-                        <section>
-                          <ul>
-                            {
-                              column.links.map((link) => (
-                                <li>
-                                  <a href={link.href}>
-                                    <span class="mega-link-label">{link.label}</span>
-                                  </a>
-                                </li>
-                              ))
-                            }
-                          </ul>
-                        </section>
+                        <ul>
+                          {column.links.map((link) => (
+                            <li><a href={link.href}>{link.label}</a></li>
+                          ))}
+                        </ul>
                       ))
                     }
                     {item.href === "/sport-i-wydarzenia/" ? (
-                      <aside class="mega-featured mega-featured--links">
-                        <div class="mega-featured-content grid grid-cols-1 gap-2">
-                          <a href="/kalendarz-imprez/" class="mega-featured-title block w-full text-center rounded-lg border border-[var(--border)] bg-[var(--accent)] px-4 py-3 hover:border-[var(--accent)]">
-                            Kalendarz imprez
-                          </a>
-                          <a href="/wyniki/" class="mega-featured-title block w-full text-center rounded-lg border border-[var(--border)] bg-[var(--accent)] px-4 py-3 hover:border-[var(--accent)]">
-                            Wyniki
-                          </a>
-                        </div>
-                      </aside>
+                      <div class="mega-shortcuts">
+                        <a href="/kalendarz-imprez/">Kalendarz imprez <span aria-hidden="true">→</span></a>
+                        <a href="/wyniki/">Wyniki imprez <span aria-hidden="true">→</span></a>
+                      </div>
                     ) : (
-                      <aside
-                        class="mega-featured"
-                      >
-                        {item.featured?.image ? (
-                          <Image
-                            src={item.featured.image}
-                            alt={item.featured.title}
-                            class="mega-featured-image"
-                            widths={[320, 480, 640, 960]}
-                            sizes="(max-width: 1024px) 100vw, 420px"
-                            loading="lazy"
-                          />
-                        ) : null}
-                        <div class="mega-featured-content">
-                          <p class="mega-featured-eyebrow">{item.featured.eyebrow}</p>
-                          <a href={item.featured.href} class="mega-featured-title">
-                            {item.featured.title}
-                          </a>
-                        </div>
-                      </aside>
+                      <a class="mega-featured" href={item.featured.href}>
+                        {item.featured.image && (
+                          <Image src={item.featured.image} alt="" class="mega-featured-image"
+                            widths={[320, 480, 640, 960]} sizes="420px" loading="lazy" />
+                        )}
+                        <span class="mega-featured-eyebrow">{item.featured.eyebrow}</span>
+                        <strong>{item.featured.title}</strong>
+                      </a>
                     )}
                   </div>
                 </div>
@@ -484,36 +456,31 @@ const navItemsWithLatest = navItems.map((item) => {
       </div>
     </nav>
 
-    <div
-      class="fixed inset-x-0 top-0 z-[60] h-dvh flex flex-col gap-6 overflow-y-auto bg-[#0a0a0a] p-8 text-white transition-all duration-300 pointer-events-none opacity-0 md:hidden"
-      id="mobile-menu"
-      data-mobile-menu
-    >
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-widest text-gray-500">Nawigacja</span>
-        <button
-          class="text-[10px] font-semibold uppercase tracking-widest text-orange-500"
-          type="button"
-          data-mobile-close
-        >
-          Zamknij
-        </button>
+    <dialog id="mobile-menu" data-mobile-menu aria-label="Nawigacja">
+      <div class="mobile-head">
+        <h2><HeadingAccent />Menu</h2>
+        <button type="button" data-mobile-close aria-label="Zamknij menu">×</button>
       </div>
-
       <SiteSearch />
-      <div class="flex flex-col gap-6">
-        {
-          navItemsWithLatest.map((item) => (
-            <div class="flex flex-col gap-3">
-              <a class="text-md font-semibold text-white no-underline" href={item.href} data-mobile-link>
-                {item.label}
-              </a>
-              <div class="mt-3 border border-b border-white/10"></div>
-            </div>
-          ))
-        }
+      <nav aria-label="Kategorie">
+        {navItemsWithLatest.map((item) => (
+          <details name="categories">
+            <summary>{item.label}<span class="chevron" aria-hidden="true"></span></summary>
+            <a href={item.href}>Zobacz dział →</a>
+            {item.featured.isLatest && item.href !== "/sport-i-wydarzenia/" && (
+              <a href={item.featured.href}>{item.featured.title}</a>
+            )}
+            {item.columns.flatMap(column => column.links).filter(link => link.href !== item.href).map(link => (
+              <a href={link.href}>{link.label}</a>
+            ))}
+          </details>
+        ))}
+      </nav>
+      <div class="mega-shortcuts">
+        <a href="/kalendarz-imprez/">Kalendarz imprez <span aria-hidden="true">→</span></a>
+        <a href="/wyniki/">Wyniki imprez <span aria-hidden="true">→</span></a>
       </div>
-    </div>
+    </dialog>
   </div>
 </header>
 
@@ -532,9 +499,9 @@ const navItemsWithLatest = navItems.map((item) => {
       const currentY = window.scrollY;
       const delta = currentY - lastY;
       const mobileMenu = document.querySelector("[data-mobile-menu]");
-      const isMenuOpen = mobileMenu?.classList.contains("is-open");
+      const isMenuOpen = mobileMenu?.hasAttribute("open");
 
-      if (isMenuOpen || currentY <= offset) {
+      if (isMenuOpen || nav.querySelector(".is-open") || currentY <= offset) {
         nav.classList.remove("is-hidden");
       } else if (delta > minDelta) {
         nav.classList.add("is-hidden");
@@ -602,12 +569,6 @@ const navItemsWithLatest = navItems.map((item) => {
     z-index: 0;
   }
 
-  #mobile-menu.is-open {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-
   .site-nav {
     max-height: 120px;
     transition: max-height 260ms ease, opacity 220ms ease, transform 220ms ease, border-color 220ms ease;
@@ -623,281 +584,234 @@ const navItemsWithLatest = navItems.map((item) => {
     border-color: transparent;
   }
 
-  .mega-item {
-    position: static;
-  }
-
-  .mega-link {
-    display: inline-flex;
+  :global(body:has(#mobile-menu[open])) { overflow: hidden; }
+  .site-nav:focus-within { max-height: 120px; opacity: 1; transform: none; pointer-events: auto; }
+  .mega-list, .mega-item, .mega-topline, .mobile-head, .mega-shortcuts a, summary, h2 {
+    display: flex;
     align-items: center;
-    gap: 0.35rem;
+    justify-content: space-between;
   }
 
-  .mega-arrow {
-    display: inline-block;
-    font-size: 0.65rem;
-    line-height: 1;
-    transition: transform 220ms ease;
-    opacity: 0.7;
+  .mega-list { width: 100%; }
+  .mega-item { position: static; color: var(--text); }
+  .mega-link, .mega-trigger { display: flex; align-items: center; height: 44px; }
+  .mega-link, .menu-toggle {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .mega-link[aria-current], .mega-item.is-open .mega-link {
+    box-shadow: inset 0 -3px #fa3f3f;
+    color: var(--menu-ink);
+  }
+  .mega-trigger { width: 26px; justify-content: center; cursor: pointer; }
+  .chevron {
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .18s ease;
+  }
+  .is-open .chevron, details[open] .chevron {
+    transform: translateY(2px) rotate(225deg);
+    color: #fa3f3f;
   }
 
+  header { --menu-ink: #14171a; }
+  :global(html[data-theme="dark"]) header { --menu-ink: #f9fafb; }
+  header a { text-decoration: none; }
   .mega-panel {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% + 0.6rem);
-    width: 100%;
-    transform: translateY(14px);
+    inset: 100% 0 auto;
+    visibility: hidden;
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 220ms ease, transform 220ms ease;
+    transition: opacity .16s ease;
+    color: var(--menu-ink);
     z-index: 70;
   }
-
-  .mega-panel[data-astro-cid-3ef6ksr2] {
-    top: 37px;
-  }
-
+  .is-open .mega-panel { visibility: visible; opacity: 1; }
   .mega-panel-inner {
-    border: 1px solid rgba(15, 23, 42, 0.12);
-    border-radius: 5px;
-    background:
-      radial-gradient(circle at 10% 0%, rgba(249, 115, 22, 0.22), transparent 42%),
-      radial-gradient(circle at 92% 100%, rgba(0, 0, 0, 0.18), transparent 48%),
-      #ffffff;
-    padding: 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 18px 34px rgb(0 0 0 / 16%);
+    padding: 22px 28px 28px;
+    max-height: calc(100dvh - 155px);
+    overflow: auto;
+    overscroll-behavior: contain;
   }
-
   .mega-topline {
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-    margin-bottom: 0.95rem;
-    padding-bottom: 0.8rem;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
   }
-
-  .mega-topline p {
-    margin: 0;
-    color: rgba(15, 23, 42, 0.72);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-weight: 700;
+  h2 { font-size: 20px; font-weight: 700; text-transform: uppercase; gap: 5px; }
+  .mega-topline a, details a:first-of-type { font-size: 13px; font-weight: 700; }
+  .mega-topline a span, .mega-shortcuts span {
+    margin-left: 8px;
+    color: var(--accent);
+    font-size: 19px;
   }
-
   .mega-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.85rem;
+    grid-template-columns: 1fr 1fr 1.1fr;
+    gap: 28px;
   }
-
-
-  .mega-grid section {
-    background: rgba(255, 255, 255, 0.6);
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    border-radius: 14px;
-    padding: 0.8rem;
-    min-height: 220px;
-  }
-
-  .mega-grid ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .mega-grid li a {
+  .mega-grid li + li { border-top: 1px solid var(--border); }
+  .mega-grid li a, details a {
     display: block;
-    padding: 0.52rem 0.55rem;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    text-decoration: none;
-    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    padding: 13px 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
-
-  .mega-grid li a:hover,
-  .mega-grid li a:focus-visible {
-    border-color: rgba(21, 106, 134, 0.35);
-    background: rgba(21, 106, 134, 0.08);
-    transform: translateX(2px);
-    outline: none;
+  .mega-grid li a:is(:hover, :focus-visible), details a:is(:hover, :focus-visible) {
+    background: var(--surface-muted);
+    box-shadow: inset 3px 0 #fa3f3f;
   }
-
-  .mega-link-label {
-    display: block;
-    color: #0f172a;
-    font-size: 0.83rem;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-
   .mega-featured {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
-    border-radius: 14px;
-    padding: 0.9rem;
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    background-color: #0b0b0b;
-    color: #fff;
-    min-height: 220px;
     display: flex;
     flex-direction: column;
+    justify-content: end;
+    align-items: start;
+    min-height: 205px;
+    padding: 20px;
+    background: #19212c;
+    color: white;
+    border-radius: var(--media-radius);
   }
-
-  .mega-featured::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.78) 100%);
-    z-index: 1;
-  }
-
-  .mega-featured-image {
+  .mega-featured-image, .mega-featured::after {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 0;
+    z-index: -2;
+    transition: transform .3s ease;
   }
-
-  .mega-featured-content {
-    position: relative;
-    z-index: 2;
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
+  .mega-featured::after {
+    content: "";
+    background: linear-gradient(transparent, rgb(0 0 0 / 72%) 58%, rgb(0 0 0 / 94%));
+    z-index: -1;
   }
-
+  .mega-featured:hover .mega-featured-image { transform: scale(1.04); }
   .mega-featured-eyebrow {
-    margin: 0;
-    font-size: 0.62rem;
-    letter-spacing: 0.18em;
+    background: #b82024;
+    padding: 4px 8px;
+    margin-bottom: 8px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.75);
-    font-weight: 800;
+    letter-spacing: .09em;
+    font-size: 10px;
+    font-weight: 700;
   }
-
-  .mega-featured-title {
-    margin: 0;
-    display: block;
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 1;
-    font-family: "Gilroy", "Zalando Sans SemiExpanded", "Segoe UI", sans-serif;
-    letter-spacing: 0.03em;
-    text-decoration: none;
-    color: inherit;
+  .mega-featured strong { font-size: 17px; line-height: 1.3; }
+  .mega-shortcuts { display: grid; gap: 10px; }
+  .mega-shortcuts a {
+    background: var(--surface-muted);
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-weight: 700;
   }
-
-  html[data-theme="dark"] .mega-link {
-    color: #e5e7eb !important;
+  .mega-shortcuts a:hover { border-color: var(--accent); }
+  .mega-topline a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .menu-toggle {
+    display: none;
+    color: var(--menu-ink);
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
   }
-
-  html[data-theme="dark"] .mega-link:hover,
-  html[data-theme="dark"] .mega-link:focus-visible {
-    color: #ffffff !important;
+  #mobile-menu {
+    margin: 0 0 0 auto;
+    padding: 16px 20px 32px;
+    width: min(100%, 440px);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    background: var(--surface);
+    color: var(--menu-ink);
+    overscroll-behavior: contain;
   }
-
-  html[data-theme="dark"] .mega-panel-inner {
-    border-color: rgba(148, 163, 184, 0.24);
-    background:
-      radial-gradient(circle at 10% 0%, rgba(249, 115, 22, 0.32), transparent 42%),
-      radial-gradient(circle at 92% 100%, rgba(0, 0, 0, 0.5), transparent 55%),
-      #0b0b0b;
+  #mobile-menu::backdrop { background: rgb(0 0 0 / 55%); }
+  .mobile-head button { font-size: 28px; width: 44px; cursor: pointer; }
+  #mobile-menu nav { margin: 20px 0; }
+  details { border-bottom: 1px solid var(--border); }
+  summary { padding: 17px 4px; cursor: pointer; font-size: 15px; font-weight: 700; }
+  summary::-webkit-details-marker { display: none; }
+  details a { color: var(--text); }
+  @media (max-width: 1199px) {
+    .site-nav { display: none; }
+    .menu-toggle { display: block; }
   }
-
-  html[data-theme="dark"] .mega-topline {
-    border-bottom-color: rgba(148, 163, 184, 0.24);
-  }
-
-  html[data-theme="dark"] .mega-topline p {
-    color: rgba(226, 232, 240, 0.78);
-  }
-
-  html[data-theme="dark"] .mega-grid section {
-    background: rgba(15, 23, 42, 0.72);
-    border-color: rgba(148, 163, 184, 0.22);
-  }
-
-  html[data-theme="dark"] .mega-grid li a:hover,
-  html[data-theme="dark"] .mega-grid li a:focus-visible {
-    border-color: rgba(56, 189, 248, 0.42);
-    background: rgba(56, 189, 248, 0.12);
-  }
-
-  html[data-theme="dark"] .mega-link-label {
-    color: #f3f4f6;
-  }
-
-
-  html[data-theme="dark"] .mega-featured {
-    border-color: rgba(148, 163, 184, 0.22);
-  }
-
-  .mega-item:hover .mega-panel,
-  .mega-item:focus-within .mega-panel,
-  .mega-item.is-open .mega-panel {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-
-  .mega-item:hover .mega-arrow,
-  .mega-item:focus-within .mega-arrow,
-  .mega-item.is-open .mega-arrow {
-    transform: rotate(45deg);
-  }
-
-  @media (max-width: 767px) {
-    .mega-panel {
-      display: none;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    .mega-panel, .chevron, .mega-featured-image { transition: none; }
   }
 </style>
 
 <script>
   document.addEventListener("astro:page-load", () => {
-    const toggle = document.querySelector("[data-mobile-toggle]");
-    const menu = document.querySelector("[data-mobile-menu]");
-    const closeBtn = document.querySelector("[data-mobile-close]");
-    const links = document.querySelectorAll("[data-mobile-link]");
-    const megaItems = Array.from(document.querySelectorAll("[data-mega-item]"));
-    const megaTriggers = Array.from(document.querySelectorAll("[data-mega-trigger]"));
+    const header = document.querySelector<HTMLElement>("[data-site-header]");
+    if (!header || header.dataset.menuReady) return;
+    header.dataset.menuReady = "true";
+    const dialog = header.querySelector<HTMLDialogElement>("[data-mobile-menu]")!;
+    const items = header.querySelectorAll<HTMLElement>("[data-mega-item]");
+    const controller = new AbortController();
+    const { signal } = controller;
 
-    if (toggle && menu) {
-      const setOpen = (isOpen) => {
-        menu.classList.toggle("is-open", isOpen);
-        document.body.style.overflow = isOpen ? "hidden" : "";
-      };
-
-      toggle.addEventListener("click", () => setOpen(true));
-      closeBtn?.addEventListener("click", () => setOpen(false));
-      links.forEach((link) => {
-        link.addEventListener("click", () => setOpen(false));
+    let hovered: HTMLElement | undefined;
+    function showItem(active?: HTMLElement) {
+      hovered = undefined;
+      items.forEach(item => {
+        item.classList.toggle("is-open", item === active);
+        item.querySelector("[data-mega-trigger]")?.setAttribute("aria-expanded", String(item === active));
       });
     }
 
-    if (megaItems.length && megaTriggers.length) {
-      const closeAllMega = () => megaItems.forEach((item) => item.classList.remove("is-open"));
-
-      megaTriggers.forEach((trigger) => {
-        trigger.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") {
-            closeAllMega();
-            trigger.blur();
-          }
-        });
-      });
-
-      document.addEventListener("click", (event) => {
-        if (!event.target.closest("[data-mega-item]")) {
-          closeAllMega();
+    items.forEach(item => {
+      const button = item.querySelector<HTMLButtonElement>("[data-mega-trigger]")!;
+      item.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") {
+          showItem(item);
+          hovered = item;
         }
       });
-    }
+      item.addEventListener("pointerleave", event => {
+        if (event.pointerType === "mouse" && !item.matches(":focus-within")) showItem();
+      });
+      button.addEventListener("click", () => {
+        const close = hovered !== item && item.classList.contains("is-open");
+        showItem(close ? undefined : item);
+      });
+      item.addEventListener("focusout", event => {
+        if (item.classList.contains("is-open") && !item.contains(event.relatedTarget as Node)) showItem();
+      });
+    });
+    document.addEventListener("pointerdown", event => {
+      if (!(event.target as Element).closest("[data-mega-item]")) showItem();
+    }, { signal });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      header.querySelector<HTMLButtonElement>(".is-open [data-mega-trigger]")?.focus();
+      showItem();
+    }, { signal });
+
+    header.querySelector("[data-mobile-toggle]")?.addEventListener("click", () => dialog.showModal());
+    dialog.querySelector("[data-mobile-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if ((event.target as Element).closest("a") || event.clientX < dialog.getBoundingClientRect().left) dialog.close();
+    });
+    matchMedia("(min-width: 1200px)").addEventListener("change", () => {
+      showItem();
+      dialog.close();
+    }, { signal });
+    document.addEventListener("astro:before-swap", () => controller.abort(), { once: true });
   });
 </script>
