@@ -8,6 +8,7 @@ import robots from 'astro-robots-txt';
 import sitemap from 'astro-sitemap';
 import pagefind from 'astro-pagefind';
 import addLinkTitles from './scripts/add-link-titles.mjs';
+import articleLinks from './scripts/article-links.mjs';
 
 const siteUrl = process.env.SITE_URL || 'https://offroadnews.pl';
 
@@ -24,6 +25,9 @@ const unlistedArticlePaths = readdirSync(articlesDir, { recursive: true })
 
 export default defineConfig({
   site: siteUrl,
+  markdown: {
+    rehypePlugins: [[articleLinks, { siteUrl }]],
+  },
   output: 'static',
   image: {
     service: {

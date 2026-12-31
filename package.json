@@ -27,8 +27,10 @@
     "nodemailer": "^7.0.12",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
+    "rehype-raw": "^7.0.0",
     "tailwindcss": "^4.1.18",
-    "tinacms": "^3.3.2"
+    "tinacms": "^3.3.2",
+    "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
     "@astrojs/netlify": "^6.6.4"

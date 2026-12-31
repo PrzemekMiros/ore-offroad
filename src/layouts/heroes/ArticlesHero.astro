@@ -5,6 +5,8 @@ import { Image } from "astro:assets";
 const { title, lead, tags, date, headerImage, readingTime } = Astro.props;
 const isHeaderAsset = !!headerImage && typeof headerImage === "object" && "src" in headerImage;
 const headerSrc = !isHeaderAsset ? headerImage : null;
+const headerImageClass = "block aspect-[16/6] h-auto w-full object-cover sm:rounded-lg";
+const shareClass = "grid size-10 place-items-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]";
 const shareUrl = Astro.site
   ? new URL(Astro.url?.pathname ?? "/", Astro.site).href
   : Astro.url?.href ?? "";
@@ -22,15 +24,15 @@ const formattedDate = date ? new Date(date).toLocaleDateString('pl-PL', {
 ---
 
   
-<section class="relative pt-28 pb-6 md:pt-32 md:pb-8 border-b border-gray-300">
+<section class="relative pt-28 pb-6 min-[1200px]:pt-40 md:pb-8 border-b border-gray-300">
   
-  <div class="relative grid gap-10">
-      {headerImage ? (
-    isHeaderAsset ? (
+  {headerImage && (
+    <div class="-mx-4 sm:-mx-10 lg:-mx-12">
+    {isHeaderAsset ? (
       <Image
         src={headerImage}
         alt=""
-        class="aspect-[3/1] w-full object-cover rounded-sm"
+        class={headerImageClass}
         sizes="100vw"
         widths={[640, 960, 1280, 1600, 1920]}
         loading="lazy"
@@ -39,7 +41,7 @@ const formattedDate = date ? new Date(date).toLocaleDateString('pl-PL', {
       />
     ) : (
       <img
-        class="h-full w-full"
+        class={headerImageClass}
         src={headerSrc}
         sizes="100vw"
         loading="lazy"
@@ -47,9 +49,13 @@ const formattedDate = date ? new Date(date).toLocaleDateString('pl-PL', {
         alt=""
         aria-hidden="true"
       />
-    )
-  ) : null}
-    <div class="space-y-2">
+    )}
+    </div>
+  )}
+    <div class:list={[
+      "relative space-y-2",
+      headerImage && "-mx-1 -mt-8 rounded-t-xl bg-[var(--bg)] px-1 pt-5 sm:-mx-4 sm:-mt-14 sm:px-4 sm:pt-8 lg:-mx-6 lg:-mt-20 lg:px-6 lg:pt-10",
+    ]}>
 
     <div class="grid gap-4 md:grid-cols-[1fr_40px] gap-8 md:gap-24 justify-between">
       <div>
@@ -63,31 +69,43 @@ const formattedDate = date ? new Date(date).toLocaleDateString('pl-PL', {
       </h1>
         <div class="flex flex-wrap gap-x-8 gap-y-2 mt-8 font-semibold text-[8px] md:text-[10px] tracking-[0.15em] uppercase text-[var(--muted)]">
     {tags && tags.length > 0 && (
-      <div>
+      <div class="flex items-center gap-1.5">
+        <svg class="meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h7l11 11-7 7L3 11Z" />
+          <circle cx="7.5" cy="8.5" r="1" />
+        </svg>
         Kategoria <span class="text-[var(--accent)]"> > </span> <span class="text-gray-900">{tags[0]}</span>
       </div>
     )}
     {formattedDate && (
-      <div class="">
+      <div class="flex items-center gap-1.5">
+        <svg class="meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M7 3v4m10-4v4M3 10h18" />
+        </svg>
         Opublikowano <span class="text-[var(--accent)]"> > </span> <span class="text-gray-900">{formattedDate}</span>
       </div>
     )}
 
     {readingTime ? (
-      <div>
+      <div class="flex items-center gap-1.5">
+        <svg class="meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
         {readingTime}
       </div>
     ) : null}
 
   </div>
       </div>
-      <div class="space-y-1 text-black/70 dark:text-slate-200">
+      <div class="flex gap-2 md:flex-col">
         <a
           href={facebookShareUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Udostępnij na Facebooku"
-          class="inline-block transition hover:text-[var(--accent)] rounded-full border border-gray-500 dark:border-white/20 p-3"
+          class={shareClass}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M13.5 8.5V7c0-1.1.9-2 2-2h2V2h-3c-2.8 0-5 2.2-5 5v1.5H7v3h2.5V22h3v-10.5h3l.5-3h-3.5z" />
@@ -98,7 +116,7 @@ const formattedDate = date ? new Date(date).toLocaleDateString('pl-PL', {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Udostępnij na X"
-          class="inline-block transition hover:text-[var(--accent)] rounded-full border border-gray-500 dark:border-white/20 p-3"
+          class={shareClass}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M18.9 2H22l-6.8 7.8L23 22h-6.4l-4.8-6.1L6.2 22H3l7.3-8.5L1 2h6.6l4.3 5.5L18.9 2z" />
@@ -106,8 +124,8 @@ const formattedDate = date ? new Date(date).toLocaleDateString('pl-PL', {
         </a>
         <a
           href={mailShareUrl}
-          aria-label="Wyslij link mailem"
-          class="inline-block transition hover:text-[var(--accent)] rounded-full border border-gray-500 dark:border-white/20 p-3"
+          aria-label="Wyślij link mailem"
+          class={shareClass}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -118,5 +136,17 @@ const formattedDate = date ? new Date(date).toLocaleDateString('pl-PL', {
     </div>
 
     </div>
-  </div>
 </section>
+
+<style>
+  .meta-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
